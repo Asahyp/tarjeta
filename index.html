@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños #21, Snayder! 🐉✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070a18;
+      --bg-card: #0f162e;
+      --gold: #ffb703;
+      --gold-light: #ffe066;
+      --orange-db: #fb8500;
+      --saiyan-blue: #3a86ff;
+      --pink-heart: #ff4d6d;
+      --text-main: #f8f9fa;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #171f42 0%, #070a18 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo de partículas / ki dorado y corazones */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -30px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% {
+        transform: translateY(-110vh) scale(1.25) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Pantalla de Portada */
+    #coverScreen {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 36px;
+      text-align: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #coverScreen.hidden {
+      display: none;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 183, 3, 0.14);
+      border: 1px solid rgba(255, 183, 3, 0.45);
+      color: var(--gold-light);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      box-shadow: 0 0 20px rgba(255, 183, 3, 0.2);
+    }
+
+    .cover-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.12;
+      background: linear-gradient(180deg, #fff3b0 0%, #ffb703 55%, #fb8500 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 25px rgba(251, 133, 0, 0.3);
+      margin-bottom: 10px;
+    }
+
+    .cover-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 440px;
+      margin: 0 auto 22px;
+      line-height: 1.5;
+    }
+
+    .cover-frame {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 24px;
+      padding: 6px;
+      background: linear-gradient(135deg, #ffb703, #ff4d6d, #3a86ff);
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 183, 3, 0.28);
+      margin-bottom: 24px;
+    }
+
+    .cover-frame-inner {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0b1024;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 16, 36, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 183, 3, 0.45);
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .floating-deco {
+      position: absolute;
+      font-size: 1.45rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+      animation: pulseFloat 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .deco-1 { top: -12px; left: -10px; }
+    .deco-2 { top: -14px; right: -8px; animation-delay: 0.6s; }
+    .deco-3 { bottom: 26px; left: -14px; animation-delay: 1.2s; }
+    .deco-4 { bottom: -10px; right: -10px; animation-delay: 1.8s; }
+
+    @keyframes pulseFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.12); }
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%);
+      color: #120d02;
+      border: none;
+      border-radius: 18px;
+      padding: 16px 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(251, 133, 0, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .btn-open:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(251, 133, 0, 0.6);
+    }
+
+    .btn-open:active {
+      transform: scale(0.98);
+    }
+
+    /* Contenido Principal */
+    #mainContent {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+      display: none;
+      animation: fadeInScale 0.6s ease forwards;
+    }
+
+    #mainContent.visible {
+      display: block;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 22, 46, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 183, 3, 0.25);
+      padding: 10px 16px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-back:hover {
+      color: var(--gold);
+    }
+
+    .nav-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .section-card {
+      background: rgba(15, 22, 46, 0.9);
+      border: 1px solid rgba(255, 183, 3, 0.3);
+      border-radius: 24px;
+      padding: 26px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .step-pill {
+      display: inline-block;
+      background: rgba(255, 183, 3, 0.14);
+      border: 1px solid rgba(255, 183, 3, 0.4);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* Reproductor de Video */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #060914;
+      border: 2px solid rgba(255, 183, 3, 0.35);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    video {
+      width: 100%;
+      max-height: 520px;
+      display: block;
+      background: #000;
+    }
+
+    .video-fallback {
+      display: none;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .video-fallback.active {
+      display: block;
+    }
+
+    .btn-hearts {
+      margin-top: 16px;
+      background: rgba(255, 77, 109, 0.16);
+      border: 1px solid rgba(255, 77, 109, 0.5);
+      color: #ffccd5;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-hearts:hover {
+      background: rgba(255, 77, 109, 0.3);
+      transform: scale(1.03);
+    }
+
+    /* Esferas del Dragón */
+    .dragon-balls-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .db-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid #ffe066;
+      background: radial-gradient(circle at 32% 30%, #fff3b0 0%, #ffb703 35%, #fb8500 78%, #b54708 100%);
+      box-shadow: 0 0 22px rgba(255, 183, 3, 0.45), inset -4px -6px 12px rgba(120, 40, 0, 0.55);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .db-btn:hover {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 0 30px rgba(255, 183, 3, 0.8);
+    }
+
+    .db-btn.active {
+      transform: scale(1.12);
+      box-shadow: 0 0 34px #ff4d6d, 0 0 18px #ffe066;
+      border-color: #fff;
+    }
+
+    .db-stars {
+      color: #d00000;
+      font-size: 0.85rem;
+      font-weight: 900;
+      line-height: 1.1;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+      letter-spacing: 1px;
+    }
+
+    .db-display {
+      background: rgba(7, 10, 24, 0.78);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: center;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .db-display-title {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .db-display-text {
+      color: #f1f5f9;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    /* Carta Personal */
+    .letter-box {
+      background: linear-gradient(180deg, rgba(22, 31, 64, 0.95) 0%, rgba(12, 18, 38, 0.98) 100%);
+      border: 1px solid rgba(255, 183, 3, 0.4);
+      border-radius: 20px;
+      padding: 26px 22px;
+      text-align: left;
+      position: relative;
+    }
+
+    .letter-greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .letter-body p {
+      color: #e2e8f0;
+      font-size: 0.97rem;
+      line-height: 1.75;
+      margin-bottom: 15px;
+    }
+
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ff8fa3;
+      margin-top: 18px;
+      text-align: right;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="particlesContainer"></div>
+
+  <!-- PANTALLA DE PORTADA -->
+  <section id="coverScreen">
+    <div class="badge-top">✨ NIVEL 21 DESBLOQUEADO • EDICIÓN ESPECIAL SAIYAJIN 💖</div>
+    <h1 class="cover-title">¡FELIZ CUMPLEAÑOS,<br>SNAYDER!</h1>
+    <p class="cover-subtitle">Hay una sorpresa que llevaba mucho tiempo esperando por ti...</p>
+
+    <div class="cover-frame">
+      <span class="floating-deco deco-1">❤️</span>
+      <span class="floating-deco deco-2">💖</span>
+      <span class="floating-deco deco-3">💘</span>
+      <span class="floating-deco deco-4">💕</span>
+
+      <div class="cover-frame-inner">
+        <img
+          id="coverImg"
+          src="./portada.png"
+          alt="Portada Príncipe Vegeta - Feliz Cumpleaños Snayder"
+        />
+        <div class="cover-pill">🎂 Edición Especial • 21 Años</div>
+      </div>
+    </div>
+
+    <button class="btn-open" id="openCardBtn">
+      <span>💌</span>
+      <span>Abrir Sorpresa del Príncipe Saiyajin</span>
+      <span>✨</span>
+    </button>
+  </section>
+
+  <!-- CONTENIDO INTERIOR -->
+  <main id="mainContent">
+    <div class="top-nav">
+      <button class="btn-back" id="backCoverBtn">← Volver a la portada</button>
+      <span class="nav-tag">🐉 ¡Felices 21, Snayder! ❤️</span>
+    </div>
+
+    <!-- SECCIÓN 1: VIDEO DE VEGETA -->
+    <section class="section-card" style="text-align: center;">
+      <div class="step-pill">1. MENSAJE DIRECTO DEL PRÍNCIPE SAIYAJIN</div>
+      <h2 class="section-title">«¡ESCUCHA BIEN, INSECTO!»</h2>
+      <p class="section-desc">Sube el volumen y dale play... alguien muy especial insistió en que escucharas esto hoy.</p>
+
+      <div class="video-wrapper">
+        <video id="vegetaVideo" poster="./portada.png" controls playsinline preload="metadata">
+          <source src="./video.mp4" type="video/mp4" />
+          Tu navegador no soporta la reproducción de video.
+        </video>
+        <div class="video-fallback" id="videoFallback">
+          <div style="font-size: 2.2rem; margin-bottom: 10px;">🎬</div>
+          <p style="color: var(--gold); font-weight: 700; margin-bottom: 6px;">No se pudo cargar el video automáticamente</p>
+          <p style="font-size: 0.85rem;">Verifica que el archivo <code>video.mp4</code> esté subido junto a <code>index.html</code>.</p>
+        </div>
+      </div>
+
+      <button class="btn-hearts" id="heartBurstBtn">
+        <span>💖</span>
+        <span>Enviar lluvia de corazones</span>
+      </button>
+    </section>
+
+    <!-- SECCIÓN 2: LAS 5 ESFERAS DEL DRAGÓN -->
+    <section class="section-card" style="text-align: center;">
+      <div class="step-pill">2. LAS 5 ESFERAS DE TUS 21 AÑOS</div>
+      <h2 class="section-title">TOCA CADA ESFERA PARA REVELAR UN MENSAJE</h2>
+      <p class="section-desc">Cada una guarda algo que admiro de ti.</p>
+
+      <div class="dragon-balls-grid">
+        <button class="db-btn active" data-index="0" aria-label="Esfera 1">
+          <span class="db-stars">★</span>
+        </button>
+        <button class="db-btn" data-index="1" aria-label="Esfera 2">
+          <span class="db-stars">★★</span>
+        </button>
+        <button class="db-btn" data-index="2" aria-label="Esfera 3">
+          <span class="db-stars">★★★</span>
+        </button>
+        <button class="db-btn" data-index="3" aria-label="Esfera 4">
+          <span class="db-stars">★★★★</span>
+        </button>
+        <button class="db-btn" data-index="4" aria-label="Esfera 5">
+          <span class="db-stars">★★★★★</span>
+        </button>
+      </div>
+
+      <div class="db-display" id="dbDisplay">
+        <div class="db-display-title" id="dbTitle">Esfera de 1 Estrella • Nivel 21</div>
+        <p class="db-display-text" id="dbText">¡Felices 21 años Snayder! Celebro tu alegría, fuerza y todo lo increíble que eres. Este nuevo nivel viene con muchas victorias y momentos felices para tu vida.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: CARTA PERSONAL -->
+    <section class="section-card">
+      <div style="text-align: center;">
+        <div class="step-pill">3. PARA TI, EN TU DÍA</div>
+        <h2 class="section-title">UNAS PALABRAS DESDE EL CORAZÓN</h2>
+      </div>
+
+      <div class="letter-box">
+        <div class="letter-greeting">Snayder,</div>
+        <div class="letter-body">
+          <p>¡Feliz cumpleaños número 21! Hoy quería darte algo distinto, algo que llevara tu esencia y que al mismo tiempo cumpliera con esa sorpresa que llevaba tanto tiempo queriendo darte, sé que ya sabías que este saludo con la voz de Vegeta existía desde hace algunos años, pero quería que hoy, al fin lo pudieras ver, de una forma especial porque intenté animarlo lo mejor que pude con el audio jshdjs.</p>
+
+          <p>Quería aprovechar este día para decirte lo mucho que me importas, lo agradecida que estoy por tu presencia en mi vida y lo mucho que me gustas desde hace años, ya que nunca he dejado de pensar en ti incluso cuando no hablábamos, realmente admiro cada parte de ti: tu disciplina, tu dedicación y en general todo esa energía tan única que tienes, por esa clase de cosas es que ningún día es aburrido cuando hablo contigo, realmente disfruto mucho de tu compañía y también extraño mucho estar contigo, me importas demasiado, me encantas y me hace muy feliz poder celebrarte hoy y tratar de hacerte sonreír.</p>
+
+          <p>Deseo que estos 21 años estén llenos de salud, triunfos, metas cumplidas y momentos inolvidables. Nunca dejes de luchar por tus sueños.</p>
+        </div>
+        <div class="letter-sign">Con muchísimo cariño, Awita de Ari jshdjs ❤️</div>
+      </div>
+    </section>
+
+    <p class="footer-note">Hecho con mucho cariño para celebrar tus 21 años ✨</p>
+  </main>
+
+  <script>
+    // Respaldo de rutas para imagen de portada (prioriza portada.png)
+    const coverImg = document.getElementById('coverImg');
+    const coverCandidates = [
+      './portada.png',
+      './portada.jpg',
+      './Screenshot_20261211-001051.jpg'
+    ];
+    let coverIdx = 0;
+    coverImg.addEventListener('error', () => {
+      coverIdx++;
+      if (coverIdx < coverCandidates.length) {
+        coverImg.src = coverCandidates[coverIdx];
+      }
+    });
+
+    // Respaldo de rutas para video
+    const videoEl = document.getElementById('vegetaVideo');
+    const videoFallback = document.getElementById('videoFallback');
+    const videoCandidates = [
+      './video.mp4',
+      './VID-20261210-WA0069.mp4',
+      './video_1.mp4'
+    ];
+    let videoIdx = 0;
+    videoEl.addEventListener('error', () => {
+      videoIdx++;
+      if (videoIdx < videoCandidates.length) {
+        videoEl.src = videoCandidates[videoIdx];
+        videoEl.load();
+      } else {
+        videoEl.style.display = 'none';
+        videoFallback.classList.add('active');
+      }
+    });
+
+    // Navegación portada <-> tarjeta
+    const coverScreen = document.getElementById('coverScreen');
+    const mainContent = document.getElementById('mainContent');
+    const openCardBtn = document.getElementById('openCardBtn');
+    const backCoverBtn = document.getElementById('backCoverBtn');
+
+    openCardBtn.addEventListener('click', () => {
+      coverScreen.classList.add('hidden');
+      mainContent.classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      spawnBurst(18);
+    });
+
+    backCoverBtn.addEventListener('click', () => {
+      videoEl.pause();
+      mainContent.classList.remove('visible');
+      coverScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Mensajes de las 5 Esferas del Dragón
+    const spheresData = [
+      {
+        title: "Esfera de 1 Estrella • Nivel 21",
+        text: "¡Felices 21 años Snayder! Celebro tu alegría, fuerza y todo lo increíble que eres. Este nuevo nivel viene con muchas victorias y momentos felices para tu vida."
+      },
+      {
+        title: "Esfera de 2 Estrellas • Fuerza y Disciplina",
+        text: "Admiro muchísimo tu disciplina, fuerza y mentalidad de superación en cada uno de tus días."
+      },
+      {
+        title: "Esfera de 3 Estrellas • Mente Brillante",
+        text: "Tu inteligencia, enfoque y determinación en el derecho demuestran que tienes todo para conquistar cada meta que te propongas."
+      },
+      {
+        title: "Esfera de 4 Estrellas • Espíritu Gamer",
+        text: "La esfera favorita de Goku y el recordatorio de que también admiro tu emoción al jugar videojuegos."
+      },
+      {
+        title: "mi promesa cumplida",
+        text: "Desde hace años tenía pendiente darte este saludo de Vegeta como se debía... hoy por fin cumple su misión en tu cumpleaños 21."
+      }
+    ];
+
+    const dbButtons = document.querySelectorAll('.db-btn');
+    const dbTitle = document.getElementById('dbTitle');
+    const dbText = document.getElementById('dbText');
+
+    dbButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        dbButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const idx = Number(btn.dataset.index);
+        dbTitle.textContent = spheresData[idx].title;
+        dbText.textContent = spheresData[idx].text;
+        spawnBurst(8);
+      });
+    });
+
+    // Partículas flotantes (corazones y destellos)
+    const particlesContainer = document.getElementById('particlesContainer');
+    const symbols = ['✨', '❤️', '💖', '⭐', '💛'];
+
+    function createParticle(customLeft) {
+      const el = document.createElement('span');
+      el.className = 'particle';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = (customLeft !== undefined ? customLeft : Math.random() * 100) + 'vw';
+      el.style.fontSize = (14 + Math.random() * 14) + 'px';
+      const duration = 6 + Math.random() * 6;
+      el.style.animationDuration = duration + 's';
+      particlesContainer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    function spawnBurst(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => createParticle(10 + Math.random() * 80), i * 70);
+      }
+    }
+
+    setInterval(() => createParticle(), 1400);
+    document.getElementById('heartBurstBtn').addEventListener('click', () => spawnBurst(22));
+  </script>
+</body>
+</html>
